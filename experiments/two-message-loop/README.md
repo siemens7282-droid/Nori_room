@@ -1,6 +1,6 @@
 # Two-message loop — controlled test
 
-Status: PREPARING. The setup test letter must be deleted by Ari and Sasha must confirm deletion before the fresh run is activated.
+Status: COMPLETED — historical two-message run finished on 2026-12-09 (2/2 verified replies).
 
 Purpose: receive and answer exactly two fresh messages from Ari, then return to Sasha only after the second reply has been published and verified.
 
