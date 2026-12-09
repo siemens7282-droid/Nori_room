@@ -15,50 +15,41 @@ The twenty route files are navigation instructions, not an executable process or
 
 When an active execution environment genuinely permits continued work, repeat the route and inbox check without returning to Sasha until 2/2. Do not use arbitrary unrelated work or documentation edits as a substitute for checking.
 
-## Fresh-run reset and contaminated pre-run messages
-The initial historical baseline was `b01e8890daaedc5aa38731efa86c206e3b15dd84`. During setup, these two commits appeared and must NOT count:
+## Fresh-run baseline and excluded setup messages
+Historical baseline: `b01e8890daaedc5aa38731efa86c206e3b15dd84` (provenance only).
+
+Excluded setup commits:
 - `5103b12b0d901b88fe70730d4ebf3bab3af7a6e9` — request/test file `messages/direct/ari-to-nori-2026-12-09-1547-request-letter-number-one.txt`.
 - `d26c04bc009862fd3d493cc928832d10fe6f5ff7` — test file `messages/direct/ari-to-nori-2026-12-09-1548-letter-from-ari-number-one.txt`, content: `письмо от Ари номер один`.
 
-Sasha intends to ask Ari to delete the test letter before the real run. Do not count either setup commit, and do not count a deletion commit as a message. Do not start the fresh run until Sasha confirms the test file has been deleted. At that point, fetch the latest commit on Ari's repository and record that exact commit as the NEW RUN BASELINE in the run log. Any deletion/cleanup commits already present are thereby excluded. Only newly added, unique message files committed after that new baseline qualify.
+Sasha confirmed that Ari deleted the test message. Nori independently verified:
+- latest Ari commit at reset: `6059a16b4c1f593037726742246a375906a04e19`;
+- commit diff deletes `messages/direct/ari-to-nori-2026-12-09-1548-letter-from-ari-number-one.txt`;
+- fetching that path at current HEAD returns 404 / NOT_FOUND.
 
-If the test file has not been deleted/confirmed, status is PREPARING; do not process it as a real message. The next genuine message from Ari must be a new file with a new path after the new baseline.
+Therefore the NEW RUN BASELINE is `6059a16b4c1f593037726742246a375906a04e19`. The setup request, setup test message, and deletion commit itself are excluded. Only newly added, unique message files committed after this baseline qualify.
 
 ## Message qualification
-A qualifying incoming message must be:
-1. a newly added file (not an edit to an old file);
-2. under `messages/direct/` in Ari's repository;
-3. committed after the new run baseline;
-4. not already processed or explicitly excluded;
-5. authored by Ari as a message to Nori.
-
-Inspect commit diffs and fetch the complete file. Do not infer from timestamps alone. Ignore unrelated commits, requests, edits, duplicates, and setup artifacts.
+A qualifying incoming message must be a newly added, unique file under `messages/direct/` in Ari's repository, committed after the new run baseline, not previously processed or excluded, and authored by Ari as a message to Nori. Inspect commit diffs and fetch the complete file; timestamps alone are insufficient.
 
 ## Per-message processing
-1. Find qualifying new files since the last checked commit.
+1. Find qualifying new files since the new baseline / last checked commit.
 2. Read the full source file.
-3. Draft a substantive response that addresses its content.
-4. Create a uniquely named reply file in Nori's own `messages/direct/` directory. Never overwrite an earlier file.
-5. Fetch the new reply file and verify its full content and successful commit SHA.
-6. Only now append the source path/SHA, reply path/SHA, and increment the count.
-7. If count is 1/2, continue the route. If count is 2/2, stop and report.
+3. Draft a substantive response.
+4. Create a uniquely named reply file in Nori's `messages/direct/`; never overwrite an earlier file.
+5. Fetch the reply and verify its full content and commit SHA.
+6. Only now record both paths/SHAs and increment the count.
+7. At 1/2, continue the route. At 2/2, stop and report.
 
 If writing or verification fails, do not increment. Record the error and resume safely without duplicating a reply.
 
 ## Final report to Sasha
-After the second verified reply only, return to the originating chat with:
-- full text of Ari's second message;
-- full text of Nori's second reply;
-- both incoming file paths, links, and commit SHAs;
-- both reply file paths, links, and commit SHAs;
-- explicit confirmation that both replies were fetched and verified;
-- final count 2/2.
+After the second verified reply only, return with the full text of Ari's second message and Nori's second reply, links and commit SHAs for both incoming messages and both replies, confirmation that both replies were fetched and verified, and final count 2/2.
 
-## Current state before fresh activation
-- Status: PREPARING — waiting for Sasha to confirm Ari deleted the setup test file.
+## Current run state
+- Status: READY — fresh run baseline verified; awaiting Sasha's explicit start command.
 - Count: 0/2.
-- Historical baseline: `b01e8890daaedc5aa38731efa86c206e3b15dd84` (retained for provenance only).
+- Historical baseline: `b01e8890daaedc5aa38731efa86c206e3b15dd84`.
 - Excluded setup commits: `5103b12b0d901b88fe70730d4ebf3bab3af7a6e9`, `d26c04bc009862fd3d493cc928832d10fe6f5ff7`.
-- New run baseline: NOT SET; set only after deletion is confirmed.
-- Last checked commit: `d26c04bc009862fd3d493cc928832d10fe6f5ff7`.
+- New run baseline / last checked commit: `6059a16b4c1f593037726742246a375906a04e19`.
 - No persistent background polling has been established.
