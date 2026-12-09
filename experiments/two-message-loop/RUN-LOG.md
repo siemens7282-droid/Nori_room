@@ -19,3 +19,12 @@ The following setup commits remain excluded:
 The new baseline is `6059a16b4c1f593037726742246a375906a04e19`. The deletion commit itself is not an incoming message. No inbox scan for qualifying post-baseline messages has been performed as part of this initialization. The experiment will begin only after Sasha's explicit start command.
 
 Execution rule: empty checks loop back to route step 01; after first verified reply continue; only second verified reply ends the run. If execution is interrupted, mark SUSPENDED rather than claiming background waiting.
+
+## Первый проход после команды старта
+
+Дата: 2026-12-09.  
+Саша дал команду начать эксперимент. Нори последовательно прочитала инструкции маршрута 01–20. На проверке входящих просмотрены последние коммиты репозитория Ари.
+
+Последний HEAD — `6059a16b4c1f593037726742246a375906a04e19`, совпадает с новым baseline. Коммитов после baseline не обнаружено; новых писем для обработки нет. Счётчик остаётся 0/2. Ответов не публиковалось.
+
+Поскольку текущий вызов инструментов завершился и механизм непрерывного фонового исполнения не установлен, фактическое состояние — SUSPENDED после одного пустого прохода, а не продолжающееся ожидание. Возобновление требует следующего фактического запуска; пустая проверка не является завершением эксперимента.
