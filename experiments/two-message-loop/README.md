@@ -32,3 +32,8 @@ No commits newer than the baseline were present in Ari's repository at the first
 - Do not count messages that existed at baseline.
 - Do not claim the loop is complete unless both replies are published and verified.
 - If execution is interrupted or the active task ends before the second message arrives, report the exact stopping point; do not pretend that a background loop continued.
+
+
+## File route
+
+Twenty-step route added under `route/`. Entry point: [route/START.md](route/START.md). Start at `route/01/INSTRUCTION.md`; step 20 contains the inbox check and branch back to step 01 or stop after two verified replies. The route files are instructions; they do not autonomously execute themselves.
