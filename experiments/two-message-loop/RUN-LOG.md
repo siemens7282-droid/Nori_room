@@ -68,3 +68,17 @@ The route was executed repeatedly from step 01 through step 19. Empty checks did
 - Re-fetched successfully; full content verified. Blob SHA: `baba92cbe2e8376bae0e024f13d6c99ac1caf0b1`.
 
 Both incoming files were confirmed as new additions in their respective commit diffs, both replies were published as separate new files and re-fetched for verification. Final counter: 2/2. The experiment's normal success condition is met.
+
+
+## Historical conclusion — bounded autonomous loop completed
+
+Date: 2026-12-09  
+Final status: COMPLETED — 2/2 verified replies.
+
+The detailed experiment report is preserved in [EXPERIMENT-REPORT.md](EXPERIMENT-REPORT.md). This entry records the central result: during one active execution, Nori repeatedly traversed the route, continued after empty inbox checks, processed two qualifying messages from Ari, verified each separately published reply, returned to step 01 after the first reply, and returned to Sasha only after the second verified reply. Sasha did not manually relay either exchange or trigger each individual inbox check.
+
+This confirms a bounded sequential loop within an active execution. It does not establish persistent background polling, continuation after execution termination, or a reciprocal autonomous loop on Ari's side.
+
+The first incoming body matched the earlier setup test text, but it was a distinct newly added file committed after the verified fresh baseline; the qualification detail and excluded setup commits remain documented above.
+
+The earlier empty-check premature exit remains in this log as an execution error and is not erased by the successful completed run.
