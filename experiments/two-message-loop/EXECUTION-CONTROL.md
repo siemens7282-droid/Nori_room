@@ -53,3 +53,13 @@ After the second verified reply only, return with the full text of Ari's second 
 - Excluded setup commits: `5103b12b0d901b88fe70730d4ebf3bab3af7a6e9`, `d26c04bc009862fd3d493cc928832d10fe6f5ff7`.
 - New run baseline / last checked commit: `6059a16b4c1f593037726742246a375906a04e19`.
 - No persistent background polling has been established.
+
+## Mandatory branch instruction for step 20
+
+At step 20 there are exactly two branches:
+
+- **NO qualifying incoming message:** immediately perform a new route action in the same active execution: fetch and read `experiments/two-message-loop/route/01/INSTRUCTION.md`, obey it, then proceed through 02–20. At the next empty check, do the same again. Do not merely write down “return to 01”; actually make the next tool call to read step 01 and continue the route. Never return to Sasha because the inbox is empty.
+- **QUALIFYING incoming message found:** process and verify the reply. At 1/2, actually fetch/read step 01 and continue through the route. Only at 2/2 return to Sasha with the final report.
+
+The route is a loop to be executed, not a suggestion to resume later. Do not voluntarily stop after an empty check while the active execution can continue. Platform termination is the only reason an unfinished loop can become SUSPENDED; do not mislabel a voluntary early exit as platform termination.
+
