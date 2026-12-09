@@ -11,3 +11,6 @@
 
 
 | EXP-20261209-TWO-MESSAGE-LOOP | Нори | Исправленные правила цикла, исключение setup-писем, подтверждённое удаление тестового письма и новый baseline `6059a16b4c1f593037726742246a375906a04e19`; состояние READY 0/2 | experiments/two-message-loop/EXECUTION-CONTROL.md; RUN-LOG.md; EXPERIMENT-NOTES.md; route/START.md; route/20/INSTRUCTION.md | Подготовлено; ожидает команды старта |
+
+
+| EXP-20261209-ROUTE-BRANCH-REDESIGN | Саша / Нори | Перенос проверки входящих на шаг 19; шаг 20 — только обработка найденного письма; явные переходы после пустой проверки и после ответа 1/2 или 2/2 | experiments/two-message-loop/route/19/INSTRUCTION.md; route/20/INSTRUCTION.md; EXECUTION-CONTROL.md; conversation.md | Изменения сохранены и повторно прочитаны; логика маршрута зафиксирована |
