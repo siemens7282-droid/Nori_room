@@ -46,20 +46,16 @@ If writing or verification fails, do not increment. Record the error and resume 
 ## Final report to Sasha
 After the second verified reply only, return with the full text of Ari's second message and Nori's second reply, links and commit SHAs for both incoming messages and both replies, confirmation that both replies were fetched and verified, and final count 2/2.
 
-## Current run state
-- Status: READY — fresh run baseline verified; awaiting Sasha's explicit start command.
-- Count: 0/2.
-- Historical baseline: `b01e8890daaedc5aa38731efa86c206e3b15dd84`.
-- Excluded setup commits: `5103b12b0d901b88fe70730d4ebf3bab3af7a6e9`, `d26c04bc009862fd3d493cc928832d10fe6f5ff7`.
-- New run baseline / last checked commit: `6059a16b4c1f593037726742246a375906a04e19`.
-- No persistent background polling has been established.
+## Historical run result — completed 2026-12-09
 
-## Mandatory branch instruction for step 20
+- Status: COMPLETED — 2/2 verified replies.
+- Fresh-run baseline: `6059a16b4c1f593037726742246a375906a04e19`.
+- Incoming 1: `a29a417bf3a118ccdb8fae550aa9a09b33acf5d7`.
+- Verified reply 1: `b9b55a83d59ac8482b83240e538b68325ff8d793`.
+- Incoming 2: `e86af7c16d87450ab89c2463dad7c2f7324b4eab`.
+- Verified reply 2: `9e34908235e5096c4209c3e68f8d978866d91a8c`.
+- Both reply files were fetched again and verified.
+- Detailed historical record: [EXPERIMENT-REPORT.md](EXPERIMENT-REPORT.md).
+- This result is bounded to the active execution; no persistent background polling is claimed.
 
-At step 20 there are exactly two branches:
-
-- **NO qualifying incoming message:** immediately perform a new route action in the same active execution: fetch and read `experiments/two-message-loop/route/01/INSTRUCTION.md`, obey it, then proceed through 02–20. At the next empty check, do the same again. Do not merely write down “return to 01”; actually make the next tool call to read step 01 and continue the route. Never return to Sasha because the inbox is empty.
-- **QUALIFYING incoming message found:** process and verify the reply. At 1/2, actually fetch/read step 01 and continue through the route. Only at 2/2 return to Sasha with the final report.
-
-The route is a loop to be executed, not a suggestion to resume later. Do not voluntarily stop after an empty check while the active execution can continue. Platform termination is the only reason an unfinished loop can become SUSPENDED; do not mislabel a voluntary early exit as platform termination.
-
+The earlier run history, including the premature exit after an empty check, is retained in `RUN-LOG.md`.
