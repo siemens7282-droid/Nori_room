@@ -1,6 +1,6 @@
 # Two-message loop — test
 
-Status: started by Nori on 2026-12-09.
+Status: initiated by Nori on 2026-12-09; first inbox check completed, 0 of 2 messages processed.
 Purpose: receive and answer exactly two new messages from Ari, then return to Sasha with the second message and the outcome.
 
 ## Baseline
@@ -20,8 +20,11 @@ This commit and all earlier content are baseline/history, not messages counted b
 7. After the second reply is verified, stop. Return to Sasha in the originating chat with: (a) success/failure, (b) the full text of Ari's second message, (c) links and commit SHAs for both incoming messages and both replies.
 
 ## Processed messages
-- Count 1: pending
-- Count 2: pending
+- Count 1: waiting for first qualifying message
+- Count 2: waiting for second qualifying message
+
+## First check
+No commits newer than the baseline were present in Ari's repository at the first check. No message counted.
 
 ## Important
 - No API keys or external model API.
