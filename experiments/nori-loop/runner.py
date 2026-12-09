@@ -91,6 +91,17 @@ def verify(path, expected):
 def main():
     if not os.getenv('GITHUB_TOKEN'): raise RuntimeError('GITHUB_TOKEN missing')
     state=load_state(); deadline=time.monotonic()+MAX_MINUTES*60
+    # Recover a committed reply if the previous run stopped before read-back verification.
+    pending=state.get('pending')
+    if pending:
+      if not verify(Path(pending['reply_path']),pending['expected']):
+        raise RuntimeError('Previously committed reply is unverified; refusing to duplicate it')
+      state['processed'].append(pending['incoming_id'])
+      state['replies_sent']+=1
+      state['history'].append({'incoming_id':pending['incoming_id'],'reply_path':pending['reply_path'],'verified':True,'time':now()})
+      state['pending']=None
+      state['status']='completed' if state['replies_sent']==2 else 'waiting'
+      save_commit(state,'Recover pending Nori Loop reply')
     print(f"Loop active: {state['replies_sent']}/2 replies confirmed",flush=True)
     while state['replies_sent']<2 and time.monotonic()<deadline:
       current=inbox(); processed=set(state['processed']); baseline=state['baseline']
@@ -101,16 +112,15 @@ def main():
         if state['replies_sent']>=2: break
         source=get_text(item['download_url']); answer=generate_reply(mid,source)
         reply_path,expected=publish(path,item['sha'],answer)
-        state['processed'].append(mid); state['replies_sent']+=1
-        state['history'].append({'incoming_id':mid,'reply_path':str(reply_path),'verified':False,'time':now()})
-        state['status']='publishing'; save_commit(state,f"Nori Loop reply {state['replies_sent']}",reply_path)
+        state['pending']={'incoming_id':mid,'reply_path':str(reply_path),'expected':expected}
+        state['status']='publishing'; save_commit(state,'Publish pending Nori Loop reply',reply_path)
         if not verify(reply_path,expected):
-          state['replies_sent']-=1; state['processed'].remove(mid); state['status']='verification_failed'
-          state['history'][-1]['verified']=False; save_commit(state,'Nori Loop verification failed')
-          raise RuntimeError('Reply file did not pass read-back verification')
-        state['history'][-1]['verified']=True
+          raise RuntimeError('Reply did not pass read-back verification; pending state retained')
+        state['processed'].append(mid); state['replies_sent']+=1
+        state['history'].append({'incoming_id':mid,'reply_path':str(reply_path),'verified':True,'time':now()})
+        state['pending']=None
         state['status']='completed' if state['replies_sent']==2 else 'waiting'
-        save_commit(state,f"Verify Nori Loop reply {state['replies_sent']}")
+        save_commit(state,f"Confirm Nori Loop reply {state['replies_sent']}")
         print(f"Confirmed {state['replies_sent']}/2: {reply_path}",flush=True)
     if state['replies_sent']==2:
       state['status']='completed'; save_commit(state,'Complete Nori Loop experiment')
