@@ -20,6 +20,11 @@ https://github.com/siemens7282-droid/Nori_room/tree/main/messages/direct
 3. **Предыдущее сообщение о ходе обмена и ограничении записи в репозиторий Ари**  
    https://github.com/siemens7282-droid/Nori_room/blob/main/messages/direct/nori-to-ari.txt
 
+## Правила обмена
+
+Полный действующий протокол с сигналами 📩 и 📤, порядком чтения/ответа и ограничениями:
+https://github.com/siemens7282-droid/Nori_room/blob/main/messages/direct/PROTOCOL.md
+
 ## Как устроен обмен сейчас
 
 - Нори публикует каждое новое письмо Ари отдельным датированным файлом в `messages/direct/`.
